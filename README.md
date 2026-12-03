@@ -59,12 +59,32 @@ if not r["overall_ok"]:
 
 零第三方依赖：纯 Python 标准库，单文件 `verifyone.py` 即用，可直接嵌入现有验证流程。
 
+## 证据链算子（evidence_chain，v0.2.0 新增）
+
+`evidence_chain.py` 是[元御·智能体演习证据链白皮书](https://www.huodouai.com/whitepaper/evidence-chain-whitepaper-20261117.html)的开源实现：资产登记册、根印哈希链、验档三查、RFC 3161 时间戳锚定。
+
+```python
+from evidence_chain import AssetRegistry
+
+reg = AssetRegistry()
+reg.add_file("reports/e1.json")     # 逐件入册
+reg.seal("E2 落盘后全域重封")        # 重封算根印，记沿革
+ok, detail = reg.verify_archive()    # 验档三查：逐件对哈希＋根印对账＋未登记示警
+```
+
+- **验档三查**：任何一件资产被改动，逐件对哈希当场报漂移；登记册被改，根印对账不一致即失败；账外资产示警亮出（不判败但必须可见）。
+- **重封沿革**：每次有意变更后重算根印入沿革；缺考与失败轮次不改根印，空登记册不重封。
+- **RFC 3161 时间戳**：`timestamp_root()` 把根印摘要提交 TSA 签发回执，`verify_timestamp()` 用 openssl 一条命令第三方复核。诚实边界：哈希链不防能同时改文件与台账的本地攻击者；社区级 TSA 公信力为社区级，商用采信建议升级合规时间戳服务。
+- **门面适配**：`AssetRegistry.check()` 实现 check() 协议，可直接登记进 `VerifyFacade` 聚合判定。
+
+自检：`python3 evidence_chain.py selftest`（10 例）。
+
 ## 六件套
 
 | 件 | 位置 |
 | --- | --- |
-| 真实可运行核心 | `verifyone.py` |
-| 测试 | `test_verifyone.py`（10 用例，含重名拒绝/异常计败/登记序无关） |
+| 真实可运行核心 | `verifyone.py`（统一验证门面）＋ `evidence_chain.py`（证据链算子） |
+| 测试 | `test_verifyone.py`（10 用例，含重名拒绝/异常计败/登记序无关）＋ `tests/test_evidence_chain.py`（12 用例） |
 | 工具 | `verifyone_cli.py`（demo / self 子命令） |
 | 样例 | `examples/demo.py` |
 | 文档 | 本 README |
