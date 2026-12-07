@@ -96,3 +96,10 @@ ok, detail = reg.verify_archive()    # 验档三查：逐件对哈希＋根印�
 - **利用方案**：作为 daotong-ops 总谱与各单算子仓的统一验收门面；任何新算子仓落位后，向本门面注册即纳入统一自检；也可独立用于任意多验证器聚合场景（发布前检查、部署后探针、CI 终验）。
 
 MIT Licensed
+
+<!-- PORTAL:START (auto portal links, do not remove) -->
+
+---
+
+<p align="center">🧩 <a href="https://www.modelscope.cn/profile/zongyuanroot">魔搭 · ModelScope 作品页</a></p>
+<!-- PORTAL:END -->
