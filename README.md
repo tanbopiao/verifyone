@@ -79,13 +79,39 @@ ok, detail = reg.verify_archive()    # 验档三查：逐件对哈希＋根印�
 
 自检：`python3 evidence_chain.py selftest`（10 例）。
 
+## HLC 确权链算子（hlc，v0.3.0 新增）
+
+`hlc.py` 是[协议鉴权与分布式哈希链技术白皮书 V1.0](https://www.huodouai.com/whitepaper/protocol-auth-hashchain-whitepaper-v1.0.html)（体系自有，2026-09-06 定稿）的开源实现：身份绑定确权链、Merkle 证明逐点验证、锚点文件信任根、五步独立验证。
+
+```python
+from hlc import HLCChain, Anchor, verify_node_five_step
+
+chain = HLCChain(signer_key=b"writer-secret")
+chain.append({"type": "truth_asset", "content_hash": "sha256:..."},
+             actor={"node_id": "local-001", "scope_used": "truth:write:self"})
+anchor = Anchor.from_chain(chain)      # 锚点：height/tip/merkle_root，原子写盘
+anchor.write("ANCHOR.json")
+
+proof = chain.merkle_proof(0)
+ok, results = verify_node_five_step(chain.nodes[0], proof, anchor, chain)
+```
+
+- **节点即证据链**：每个 HLC 节点绑定 actor（节点身份＋scope＋会话）＋ payload（内容摘要）＋ execution（执行校验记录），单写者线性 prev 链，篡改任一节点后续哈希全不匹配。
+- **验证去中心化**：任何人拿锚点根哈希，凭 merkle_proof 即可独立验证任意节点——不信任写入者、不信任存储节点，只信数学。
+- **五步独立验证**：①重算节点哈希 ②验签 ③Merkle 证明对锚点根 ④身份规则校验 ⑤prev 连续与时间戳单调。
+- **篡改定位**：`tamper_scan()` 报告首个坏节点高度；`Anchor.matches_chain()` 察觉链增长与锚点过期。
+- **诚实边界**：签名为 HMAC-SHA256 规则级不可否认（标准库无非对称签名，Signer 协议留口可接 Ed25519）；身份校验为字段级规则校验，不替代真实 mTLS/JWT 基础设施；写入模型仅单写者线性链，Raft/DAG 共识不在包内；锚点公信力取决于根哈希分发渠道。
+- **门面适配**：`verifyone_cli.py hlc` 子命令一键演示（建链→锚点→五步→篡改现形）。
+
+自检：`python3 hlc.py selftest`（18 断言）。
+
 ## 六件套
 
 | 件 | 位置 |
 | --- | --- |
-| 真实可运行核心 | `verifyone.py`（统一验证门面）＋ `evidence_chain.py`（证据链算子） |
-| 测试 | `test_verifyone.py`（10 用例，含重名拒绝/异常计败/登记序无关）＋ `tests/test_evidence_chain.py`（12 用例） |
-| 工具 | `verifyone_cli.py`（demo / self 子命令） |
+| 真实可运行核心 | `verifyone.py`（统一验证门面）＋ `evidence_chain.py`（证据链算子）＋ `hlc.py`（HLC 确权链算子） |
+| 测试 | `test_verifyone.py`（10 用例，含重名拒绝/异常计败/登记序无关）＋ `tests/test_evidence_chain.py`（14 用例）＋ `tests/test_hlc.py`（18 用例） |
+| 工具 | `verifyone_cli.py`（demo / self / hlc 子命令） |
 | 样例 | `examples/demo.py` |
 | 文档 | 本 README |
 | 许可证 | `LICENSE`（MIT） |

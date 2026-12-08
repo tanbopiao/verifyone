@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "verifyone"
-version = "0.2.0"
-description = "验真·统一验证门面＋证据链算子：聚合恒证/圭臬/玄圭的统一验证入口，资产登记册根印哈希链与验档三查（纯标准库零依赖）"
+version = "0.3.0"
+description = "验真·统一验证门面＋证据链＋HLC确权链：聚合验证入口，资产登记册根印哈希链，身份绑定确权链与Merkle证明五步独立验证（纯标准库零依赖）"
 readme = "README.md"
 requires-python = ">=3.8"
 license = {text = "MIT"}
 authors = [{name = "ZONGYUAN-ROOT"}]
-keywords = ["verify", "evidence-chain", "hash-chain", "audit", "rfc3161", "timestamp"]
+keywords = ["verify", "evidence-chain", "hash-chain", "merkle", "audit", "rfc3161", "timestamp", "hlc"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -25,4 +25,4 @@ Homepage = "https://www.huodouai.com/whitepaper/evidence-chain-whitepaper-202611
 Repository = "https://github.com/tanbopiao/verifyone"
 
 [tool.setuptools]
-py-modules = ["verifyone", "evidence_chain"]
+py-modules = ["verifyone", "evidence_chain", "hlc"]

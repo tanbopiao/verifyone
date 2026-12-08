@@ -12,3 +12,9 @@
 
 - **约定**：验证器返回结构被篡改（缺 `ok` 字段、非字典）或对象协议被篡改（不可适配）时，适配层必须当场 `TypeError` 现形，不允许带病聚合出假「通过」。
 - **回归用例**：`test_tampered_return_shape_is_rejected`、`test_tampered_non_dict_return_is_rejected`、`test_tampered_verifier_object_is_rejected`。
+
+## R3 · 测试模块副本缺失回归（2026-12-08）
+
+- **问题**：v0.2.0 发布时 `tests/test_evidence_chain.py` 依赖 `tests/evidence_chain.py` 模块副本，但该副本从未入库——干净克隆上证据链单测直接 FileNotFoundError，六件套「测试」件在发布物上名存实亡。
+- **修复**：补齐 `tests/evidence_chain.py` 模块副本；本刀新增的 `tests/test_hlc.py` 直接以仓根为加载路径，不再复制副本，两类加载方式并存以兼容既有用例。
+- **回归口径**：干净克隆上 `python3 -m unittest discover -s tests` 必须全绿；发版前检查测试所依赖的每个文件路径均在 git 追踪内。

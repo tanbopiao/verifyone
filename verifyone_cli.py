@@ -100,13 +100,37 @@ def _self():
     return 0 if ok else 1
 
 
+def _hlc():
+    """HLC 确权链演示＋自检：建链 → 锚点 → 五步验证 → 篡改现形。"""
+    from hlc import Anchor, HLCChain, verify_node_five_step
+
+    chain = HLCChain(signer_key=b"demo-key")
+    for i in range(3):
+        chain.append({"type": "truth_asset", "content_hash": "sha256:demo%02d" % i},
+                     actor={"node_id": "local-00%d" % i, "scope_used": "truth:write:self"},
+                     execution={"risk_level": "low", "contract_check": "passed"})
+    anchor = Anchor.from_chain(chain)
+    ok, res = verify_node_five_step(chain.nodes[0], chain.merkle_proof(0), anchor, chain)
+    for r in res:
+        print(f"  {'PASS' if r['ok'] else 'FAIL'}  五步·{r['step']}: {r['detail']}")
+    print(f"五步独立验证: {'通过' if ok else '不通过'}（锚点 merkle_root={anchor.data['merkle_root'][:16]}…）")
+    chain.nodes[1]["payload"]["content_hash"] = "sha256:evil"
+    print(f"篡改扫描: 首个坏节点@{chain.tamper_scan()}（篡改现形）")
+    return 0 if ok else 1
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="verifyone", description="验真 · 统一验证门面 CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("demo", help="端到端演示")
     sub.add_parser("self", help="门面自检")
+    sub.add_parser("hlc", help="HLC 确权链演示（建链/锚点/五步验证/篡改现形）")
     args = parser.parse_args(argv)
-    return _demo() if args.cmd == "demo" else _self()
+    if args.cmd == "demo":
+        return _demo()
+    if args.cmd == "hlc":
+        return _hlc()
+    return _self()
 
 
 if __name__ == "__main__":
