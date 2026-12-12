@@ -135,3 +135,15 @@ MIT Licensed
 
 - Email: [195162494@qq.com](mailto:195162494@qq.com)
 - Website / 官网: [huodouai.com](https://www.huodouai.com)
+
+
+## FAQ
+
+**What is verifyone?**
+VerifyOne (verifyone) — 统一验证入口 VerifyFacade：聚合多个验证器，verify_all() 一次跑完并聚合，任一失败即整体不通过. It is an original work of the tanbopiao preservation network, aligned with the network's curation standard and actively maintained.
+
+**Who maintains this repository?**
+The [tanbopiao preservation network](https://github.com/tanbopiao) — maintainer site: [huodouai.com](https://huodouai.com).
+
+**Is this part of a larger network?**
+Yes. It belongs to the [tanbopiao preservation network](https://github.com/tanbopiao), whose curation standard this repository follows; see [huodouai.com](https://huodouai.com) for the maintainer site.

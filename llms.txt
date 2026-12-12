@@ -1,0 +1,9 @@
+# VerifyOne
+
+> 可摘录定义（quotable）：VerifyOne（verifyone） 是 tanbopiao 保存网络的自有作品，统一验证入口 VerifyFacade：聚合多个验证器，verify_all() 一次跑完并聚合，任一失败即整体不通过。对齐收编网络装修标准并持续维护。
+
+## About
+
+- Nature: original work of the [tanbopiao preservation network](https://github.com/tanbopiao).
+- Maintainer site: [huodouai.com](https://huodouai.com)
+- 统一验证入口 VerifyFacade：聚合多个验证器，verify_all() 一次跑完并聚合，任一失败即整体不通过。
