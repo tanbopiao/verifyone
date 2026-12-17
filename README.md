@@ -40,6 +40,20 @@ python3 verifyone_cli.py self
 python3 -m unittest discover -s . -p "test_*.py"
 ```
 
+
+## Agent 一键接入
+
+给智能体/Agent 用的最短路径：
+
+```bash
+# 1. 安装
+pip install verifyone
+
+# 3. 验证（从源码克隆本仓后）
+# 见 README 快速开始
+```
+
+完整自装手册（环境确认 → 安装 → 接入方式 → 验证 → 常见问题）见 **[docs/agent-setup.md](docs/agent-setup.md)**。
 ## 用法示例
 
 ```python
