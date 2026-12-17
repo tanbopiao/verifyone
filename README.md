@@ -49,7 +49,7 @@ python3 -m unittest discover -s . -p "test_*.py"
 # 1. 安装
 pip install verifyone
 
-# 3. 验证（从源码克隆本仓后）
+# 2. 验证（从源码克隆本仓后）
 # 见 README 快速开始
 ```
 
